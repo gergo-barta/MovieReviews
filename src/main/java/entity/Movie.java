@@ -13,7 +13,7 @@ public class Movie {
 
     private String title;
 
-    private Integer releas_year;
+    private Integer releaseYear;
 
     private Double rating;
 
@@ -33,12 +33,12 @@ public class Movie {
         this.rating = rating;
     }
 
-    public Integer getReleas_year() {
-        return releas_year;
+    public Integer getReleaseYear() {
+        return releaseYear;
     }
 
-    public void setReleas_year(Integer releas_year) {
-        this.releas_year = releas_year;
+    public void setReleaseYear(Integer releaseYear) {
+        this.releaseYear = releaseYear;
     }
 
     public String getTitle() {
