@@ -1,13 +1,13 @@
-package service;
+package com.webapp.moviereviews.service;
 
-import dto.MovieRequest;
-import dto.MovieResponse;
-import exception.ResourceNotFoundException;
-import entity.Movie;
+import com.webapp.moviereviews.dto.MovieRequest;
+import com.webapp.moviereviews.dto.MovieResponse;
+import com.webapp.moviereviews.exception.ResourceNotFoundException;
+import com.webapp.moviereviews.entity.Movie;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import repo.MovieRepository;
-import repo.ReviewRepository;
+import com.webapp.moviereviews.repo.MovieRepository;
+import com.webapp.moviereviews.repo.ReviewRepository;
 import java.util.List;
 
 @Service

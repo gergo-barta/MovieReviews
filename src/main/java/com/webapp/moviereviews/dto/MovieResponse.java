@@ -1,6 +1,6 @@
-package dto;
+package com.webapp.moviereviews.dto;
 
-import entity.Movie;
+import com.webapp.moviereviews.entity.Movie;
 import java.util.List;
 
 public record MovieResponse(Long id, String title, Integer releaseYear, Double rating, List<String> actors){

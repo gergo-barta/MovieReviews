@@ -1,6 +1,6 @@
-package dto;
+package com.webapp.moviereviews.dto;
 
-import entity.Review;
+import com.webapp.moviereviews.entity.Review;
 
 public record ReviewResponse(Long reviewId, Long movieId, String authorName, String text) {
 

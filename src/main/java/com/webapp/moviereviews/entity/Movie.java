@@ -1,4 +1,4 @@
-package entity;
+package com.webapp.moviereviews.entity;
 
 import jakarta.persistence.*;
 import java.util.List;

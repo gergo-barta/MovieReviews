@@ -1,4 +1,4 @@
-package dto;
+package com.webapp.moviereviews.dto;
 
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;

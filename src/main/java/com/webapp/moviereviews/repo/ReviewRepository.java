@@ -1,6 +1,6 @@
-package repo;
+package com.webapp.moviereviews.repo;
 
-import entity.Review;
+import com.webapp.moviereviews.entity.Review;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
