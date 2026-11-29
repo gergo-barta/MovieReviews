@@ -45,7 +45,7 @@ One movie can have many reviews; each review belongs to exactly one movie.
 
 ```mermaid
 erDiagram
-    MOVIE ||--o{ REVIEW : 
+    MOVIE ||--o{ REVIEW : "has"
     MOVIE {
         Long id PK
         String title
