@@ -1,4 +1,4 @@
-# 🎬 Movie Reviews
+# Movie Reviews
 
 A Spring Boot web application for managing movies and the reviews.
 
@@ -45,7 +45,7 @@ One movie can have many reviews; each review belongs to exactly one movie.
 
 ```mermaid
 erDiagram
-    MOVIE ||--o{ REVIEW : "has"
+    MOVIE ||--o{ REVIEW 
     MOVIE {
         Long id PK
         String title
