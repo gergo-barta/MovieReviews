@@ -1,0 +1,60 @@
+package service;
+
+import dto.MovieRequest;
+import dto.MovieResponse;
+import exception.ResourceNotFoundException;
+import entity.Movie;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import repo.MovieRepository;
+import repo.ReviewRepository;
+import java.util.List;
+
+@Service
+@Transactional
+public class MovieService {
+
+    private final MovieRepository movieRepository;
+    private final ReviewRepository reviewRepository;
+
+    public MovieService(MovieRepository movieRepository, ReviewRepository reviewRepository) {
+        this.movieRepository = movieRepository;
+        this.reviewRepository = reviewRepository;
+    }
+
+    public List<MovieResponse> findAll() {
+        return movieRepository.findAll().stream().map(MovieResponse::from).toList();
+    }
+
+    public MovieResponse findById(Long id) {
+        return MovieResponse.from(getMovie(id));
+    }
+
+    public MovieResponse create(MovieRequest request) {
+        return MovieResponse.from(movieRepository.save(apply(new Movie(), request)));
+    }
+
+    public MovieResponse update(Long id, MovieRequest request) {
+        return MovieResponse.from(apply(getMovie(id), request));
+    }
+
+    public void delete(Long id) {
+        Movie movie = getMovie(id);
+        reviewRepository.deleteByMovieId(id);
+        movieRepository.delete(movie);
+    }
+
+    Movie getMovie(Long id) {
+        return movieRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Movie " + id + " not found"));
+    }
+
+    private static Movie apply(Movie movie, MovieRequest request) {
+        movie.setTitle(request.title());
+        movie.setReleaseYear(request.releaseYear());
+        movie.setRating(request.rating());
+        movie.setActors(request.actors());
+        return movie;
+    }
+}
+

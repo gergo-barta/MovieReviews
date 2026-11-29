@@ -1,7 +1,6 @@
 package dto;
 
 import entity.Movie;
-
 import java.util.List;
 
 public record MovieResponse(Long id, String title, Integer releaseYear, Double rating, List<String> actors){
