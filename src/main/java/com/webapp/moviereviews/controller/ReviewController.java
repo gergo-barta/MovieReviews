@@ -35,7 +35,7 @@ public class ReviewController {
         return reviewService.create(request);
     }
 
-    @PutMapping("/{id]")
+    @PutMapping("/{id}")
     public ReviewResponse update(@PathVariable Long id, @Valid @RequestBody ReviewRequest request){
         return reviewService.update(id, request);
     }

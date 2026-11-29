@@ -16,6 +16,9 @@ public class Movie {
 
     private Double rating;
 
+    @ElementCollection
+    private List<String> actors;
+
     public List<String> getActors() {
         return actors;
     }
@@ -55,7 +58,4 @@ public class Movie {
     public void setId(Long id) {
         this.id = id;
     }
-
-    @ElementCollection
-    private List<String> actors;
 }
