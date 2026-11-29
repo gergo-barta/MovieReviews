@@ -24,8 +24,8 @@ public class MovieController {
     }
 
     @GetMapping
-    public List<MovieResponse> list(){
-        return movieService.findAll();
+    public List<MovieResponse> list(@RequestParam(required = false) Double minRating) {
+        return movieService.findAll(minRating);
     }
 
     @GetMapping("/{id}")

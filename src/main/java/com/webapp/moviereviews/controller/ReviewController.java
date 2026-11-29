@@ -20,8 +20,8 @@ public class ReviewController {
     }
 
     @GetMapping
-    public List<ReviewResponse> list(){
-        return reviewService.findAll();
+    public List<ReviewResponse> list(@RequestParam(required = false) Long movieId){
+        return reviewService.findAll(movieId);
     }
 
     @GetMapping("/{id}")

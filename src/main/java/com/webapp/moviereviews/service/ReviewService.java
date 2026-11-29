@@ -4,9 +4,12 @@ import com.webapp.moviereviews.dto.ReviewRequest;
 import com.webapp.moviereviews.dto.ReviewResponse;
 import com.webapp.moviereviews.exception.ResourceNotFoundException;
 import com.webapp.moviereviews.entity.Review;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.webapp.moviereviews.repo.ReviewRepository;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 
 @Service
@@ -21,8 +24,11 @@ public class ReviewService {
         this.movieService = movieService;
     }
 
-    public List<ReviewResponse> findAll() {
-        return reviewRepository.findAll().stream().map(ReviewResponse::from).toList();
+    public List<ReviewResponse> findAll(Long movieId) {
+        List<Review> reviews = movieId == null
+                ? reviewRepository.findAll()
+                : reviewRepository.findByMovieId(movieId);
+        return reviews.stream().map(ReviewResponse::from).toList();
     }
 
     public List<ReviewResponse> findByMovie(Long movieId) {
@@ -39,7 +45,12 @@ public class ReviewService {
     }
 
     public ReviewResponse update(Long id, ReviewRequest request) {
-        return ReviewResponse.from(apply(getReview(id), request));
+        Review review = getReview(id);
+        if (!review.getMovie().getId().equals(request.movieId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "A review cannot be moved to another movie");
+        }
+        return ReviewResponse.from(apply(review, request));
     }
 
     public void delete(Long id) {
