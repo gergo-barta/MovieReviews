@@ -25,7 +25,7 @@ class MovieTest {
       {
         "title": "Avengers: Endgame",
         "releaseYear": 2019,
-        "rating": 8.7,
+        "rating": 8.4,
        "actors": ["Robert Downey Jr.", "Chris Evans", "Mark Ruffalo"]
       }
       """;
@@ -41,7 +41,7 @@ class MovieTest {
         .andExpect(jsonPath("$.id").isNumber())
         .andExpect(jsonPath("$.title").value("Avengers: Endgame"))
         .andExpect(jsonPath("$.releaseYear").value(2019))
-        .andExpect(jsonPath("$.rating").value(8.7))
+        .andExpect(jsonPath("$.rating").value(8.4))
         .andExpect(jsonPath("$.actors[0]").value("Robert Downey Jr."));
   }
 
@@ -65,7 +65,7 @@ class MovieTest {
 
   @Test
   void ratingAboveTenIsRejected() throws Exception {
-    String invalid = AVENGERS_ENDGAME_JSON.replace("8.7", "11");
+    String invalid = AVENGERS_ENDGAME_JSON.replace("8.4", "11");
 
     mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(invalid))
         .andExpect(status().isBadRequest());
