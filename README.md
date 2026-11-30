@@ -1,4 +1,4 @@
-#  Movie Reviews
+#  Movie Reviews Spring Boot WebApp
 
 A Spring Boot web application for managing movies and the reviews.
 
