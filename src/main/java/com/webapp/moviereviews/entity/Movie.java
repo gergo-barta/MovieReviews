@@ -1,61 +1,68 @@
 package com.webapp.moviereviews.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import java.util.List;
 
+/**
+ * A movie that can be reviewed.
+ */
 @Entity
 public class Movie {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    private String title;
+  private String title;
 
-    private Integer releaseYear;
+  private Integer releaseYear;
 
-    private Double rating;
+  private Double rating;
 
-    @ElementCollection
-    private List<String> actors;
+  @ElementCollection
+  private List<String> actors;
 
-    public List<String> getActors() {
-        return actors;
-    }
+  public List<String> getActors() {
+    return actors;
+  }
 
-    public void setActors(List<String> actors) {
-        this.actors = actors;
-    }
+  public void setActors(List<String> actors) {
+    this.actors = actors;
+  }
 
-    public Double getRating() {
-        return rating;
-    }
+  public Double getRating() {
+    return rating;
+  }
 
-    public void setRating(Double rating) {
-        this.rating = rating;
-    }
+  public void setRating(Double rating) {
+    this.rating = rating;
+  }
 
-    public Integer getReleaseYear() {
-        return releaseYear;
-    }
+  public Integer getReleaseYear() {
+    return releaseYear;
+  }
 
-    public void setReleaseYear(Integer releaseYear) {
-        this.releaseYear = releaseYear;
-    }
+  public void setReleaseYear(Integer releaseYear) {
+    this.releaseYear = releaseYear;
+  }
 
-    public String getTitle() {
-        return title;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+  public void setTitle(String title) {
+    this.title = title;
+  }
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public void setId(Long id) {
+    this.id = id;
+  }
 }

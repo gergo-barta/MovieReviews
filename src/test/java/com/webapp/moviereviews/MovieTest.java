@@ -20,79 +20,80 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class MovieTest {
 
-    private static final String AVENGERS_ENDGAME_JSON =
-            """
-                    {
-                      "title": "Avengers: Endgame",
-                      "releaseYear": 2019,
-                      "rating": 8.7,
-                     "actors": ["Robert Downey Jr.", "Chris Evans", "Mark Ruffalo"]
-                    }
-                    """;
+  private static final String AVENGERS_ENDGAME_JSON =
+      """
+      {
+        "title": "Avengers: Endgame",
+        "releaseYear": 2019,
+        "rating": 8.7,
+       "actors": ["Robert Downey Jr.", "Chris Evans", "Mark Ruffalo"]
+      }
+      """;
 
-    @Autowired
-    private MockMvc mvc;
+  @Autowired
+  private MockMvc mvc;
 
-    @Test
-    void createMovie() throws Exception {
-        mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(AVENGERS_ENDGAME_JSON))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.id").isNumber())
-                .andExpect(jsonPath("$.title").value("Avengers: Endgame"))
-                .andExpect(jsonPath("$.releaseYear").value(2019))
-                .andExpect(jsonPath("$.rating").value(8.7))
-                .andExpect(jsonPath("$.actors[0]").value("Robert Downey Jr."));
-    }
+  @Test
+  void createMovie() throws Exception {
+    mvc.perform(post("/api/movies")
+            .contentType(MediaType.APPLICATION_JSON).content(AVENGERS_ENDGAME_JSON))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.id").isNumber())
+        .andExpect(jsonPath("$.title").value("Avengers: Endgame"))
+        .andExpect(jsonPath("$.releaseYear").value(2019))
+        .andExpect(jsonPath("$.rating").value(8.7))
+        .andExpect(jsonPath("$.actors[0]").value("Robert Downey Jr."));
+  }
 
-    @Test
-    void getMovieById() throws Exception {
-        long id = createAvengers();
+  @Test
+  void getMovieById() throws Exception {
+    long id = createAvengers();
 
-        mvc.perform(get("/api/movies/" + id))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("Avengers: Endgame"));
-    }
+    mvc.perform(get("/api/movies/" + id))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.title").value("Avengers: Endgame"));
+  }
 
-    @Test
-    void deleteMovie() throws Exception {
-        long id = createAvengers();
+  @Test
+  void deleteMovie() throws Exception {
+    long id = createAvengers();
 
-        mvc.perform(delete("/api/movies/" + id)).andExpect(status().isNoContent());
+    mvc.perform(delete("/api/movies/" + id)).andExpect(status().isNoContent());
 
-        mvc.perform(get("/api/movies/" + id)).andExpect(status().isNotFound());
-    }
+    mvc.perform(get("/api/movies/" + id)).andExpect(status().isNotFound());
+  }
 
-    @Test
-    void ratingAboveTenIsRejected() throws Exception {
-        String invalid = AVENGERS_ENDGAME_JSON.replace("8.7", "11");
+  @Test
+  void ratingAboveTenIsRejected() throws Exception {
+    String invalid = AVENGERS_ENDGAME_JSON.replace("8.7", "11");
 
-        mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(invalid))
-                .andExpect(status().isBadRequest());
-    }
+    mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(invalid))
+        .andExpect(status().isBadRequest());
+  }
 
-    @Test
-    void futureYearIsRejected() throws Exception {
-        String future = AVENGERS_ENDGAME_JSON.replace("2019", "3000");
+  @Test
+  void futureYearIsRejected() throws Exception {
+    String future = AVENGERS_ENDGAME_JSON.replace("2019", "3000");
 
-        mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(future))
-                .andExpect(status().isBadRequest());
-    }
+    mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(future))
+        .andExpect(status().isBadRequest());
+  }
 
-    @Test
-    void filterMoviesByMinRating() throws Exception {
-        createAvengers();
-        String lowRated = AVENGERS_ENDGAME_JSON.replace("8.4", "3.0");
-        mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(lowRated));
+  @Test
+  void filterMoviesByMinRating() throws Exception {
+    createAvengers();
+    String lowRated = AVENGERS_ENDGAME_JSON.replace("8.4", "3.0"); // NEED FIX
+    mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(lowRated));
 
-        mvc.perform(get("/api/movies").param("minRating", "8.0"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].rating", everyItem(greaterThanOrEqualTo(8.0))));
-    }
+    mvc.perform(get("/api/movies").param("minRating", "8.0"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$[*].rating", everyItem(greaterThanOrEqualTo(8.0))));
+  }
 
-    private long createAvengers() throws Exception {
-        String response = mvc.perform(post("/api/movies")
-                        .contentType(MediaType.APPLICATION_JSON).content(AVENGERS_ENDGAME_JSON))
-                .andReturn().getResponse().getContentAsString();
-        return ((Number) JsonPath.read(response, "$.id")).longValue();
-    }
+  private long createAvengers() throws Exception {
+    String response = mvc.perform(post("/api/movies")
+            .contentType(MediaType.APPLICATION_JSON).content(AVENGERS_ENDGAME_JSON))
+        .andReturn().getResponse().getContentAsString();
+    return ((Number) JsonPath.read(response, "$.id")).longValue();
+  }
 }
