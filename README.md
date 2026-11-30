@@ -14,7 +14,7 @@ A Spring Boot web application for managing movies and the reviews.
 | API docs      | springdoc OpenAPI / Swagger UI     |
 | Build         | Maven                              |
 | Code quality  | Checkstyle (Google style), JaCoCo (≥ 80% line and branch coverage) |
-| Containers    | Docker, Docker Compose             |
+| Containers    | Docker      |
 | CI/CD         | GitHub Actions, GitHub Packages    |
 
 ---
