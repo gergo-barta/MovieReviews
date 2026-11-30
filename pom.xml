@@ -11,6 +11,12 @@
     <groupId>com.webapp.moviereviews</groupId>
     <artifactId>MovieReview</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/gergo-barta/moviereviews</url>
+        </repository>
+    </distributionManagement>
 
     <properties>
         <java.version>25</java.version>
