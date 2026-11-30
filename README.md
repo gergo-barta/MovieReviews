@@ -71,20 +71,6 @@ erDiagram
 - JDK 25
 - Docker 
 
-### Build and test
-
-```bash
-./mvnw -B verify        # Linux / macOS
-.\mvnw.cmd -B verify    # Windows
-```
-
-Reports:
-
-| Report     | Location                           |
-|------------|------------------------------------|
-| Coverage   | `target/site/jacoco/index.html`    |
-| Checkstyle | `target/checkstyle-result.xml` (HTML: `./mvnw checkstyle:checkstyle` → `target/reports/checkstyle.html`) |
-
 ### Run with Docker (PostgreSQL)
 
 ```bash
@@ -95,13 +81,6 @@ docker compose down -v         # stop and delete the database data
 ```
 
 The app runs on <http://localhost:8080> and stores its data in PostgreSQL.
-
-### Run locally (in-memory H2)
-
-```bash
-./mvnw spring-boot:run          # Linux / macOS
-.\mvnw.cmd spring-boot:run      # Windows
-```
 
 ---
 
