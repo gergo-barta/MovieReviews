@@ -35,8 +35,8 @@ jobs:
           chmod +x mvnw
           ./mvnw -B verify
 
-#      - name: Build Docker image
-#        run: docker build -t todo-app:${{ github.sha }} .
+      - name: Build Docker image
+        run: docker build -t movie-reviews:${{ github.sha }} .
 
       - name: Publish artifact to GitHub Packages
         # Pushes to master only; uses the built-in GITHUB_TOKEN, no extra secrets needed.
