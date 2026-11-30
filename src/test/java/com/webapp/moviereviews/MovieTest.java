@@ -82,7 +82,7 @@ class MovieTest {
   @Test
   void filterMoviesByMinRating() throws Exception {
     createAvengers();
-    String lowRated = AVENGERS_ENDGAME_JSON.replace("8.4", "3.0"); // NEED FIX
+    String lowRated = AVENGERS_ENDGAME_JSON.replace("8.4", "3.0");
     mvc.perform(post("/api/movies").contentType(MediaType.APPLICATION_JSON).content(lowRated));
 
     mvc.perform(get("/api/movies").param("minRating", "8.0"))
