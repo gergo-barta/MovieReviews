@@ -9,7 +9,7 @@
         <relativePath/>
     </parent>
     <groupId>com.webapp.moviereviews</groupId>
-    <artifactId>MovieReview</artifactId>
+    <artifactId>moviereviews</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <distributionManagement>
         <repository>
